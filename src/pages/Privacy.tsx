@@ -5,7 +5,7 @@ export default function Privacy() {
 		<>
 			<div className="bg-secondary px-4 pt-6 md:px-[15vw] lg:px-[20vw] animate-fade-down lg:animate-fade-left">
 				<h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-white py-3">Privacy Policy</h2>
-				<p>Last updated: 14th January 2025</p>
+				<p>Last updated: 30th November 2026</p>
 				<h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white py-5">Introduction</h3>
 				<p>
 					Pokéhunt is a Pokémon themed bot that allows you to collect and interact with Pokémon directly within Discord and Telegram. We are committed to
@@ -37,9 +37,8 @@ export default function Privacy() {
 							credits (in-game currency), quests and challenges completed and other in-game data. Note that this information is not personally identifiable.
 						</li>
 						<li>
-							<span className="font-bold">User names</span>: If enabled (by default disabled), we store your user name to show it various places like
-							leaderboards. You can opt in/out at any time using the `/settings` command. Hiding your username will permanently delete it from our database
-							until opting in again.
+							<span className="font-bold">User names</span>: If enabled, we store your user name to show it various places like leaderboards. You can opt in/out
+							at any time using the `/settings` command. Hiding your username will permanently delete it from our database until opting in again.
 						</li>
 						<li>
 							<span className="font-bold">Other</span>: We may log information about the requests you make to our services, including interactions with our

@@ -7,6 +7,7 @@ import { type Config } from '../utils';
 
 import pikachuHappyPng from '../assets/pikachu-happy.png';
 import pikachuSadPng from '../assets/pikachu-sad.png';
+import InviteButton from '../components/InviteButton';
 
 export default function CaptchaPage({ config }: { config: Config }) {
 	const { id } = useParams();
@@ -66,6 +67,13 @@ export default function CaptchaPage({ config }: { config: Config }) {
 					<p className="text-lg">
 						Please complete the verification to prove you are not a bot
 						<br />⚡ Team PokéHunt
+						<br />
+						<br />
+						If you encounter any issues, please contact the developers using the support links below.
+						<div className="flex justify-center gap-4">
+							<InviteButton type="support-discord" className="text-sm py-2 px-4" />
+							<InviteButton type="support-telegram" className="text-sm py-2 px-4" />
+						</div>
 					</p>
 				</>
 			)}
@@ -76,12 +84,16 @@ export default function CaptchaPage({ config }: { config: Config }) {
 					<div className="flex justify-center mb-6">
 						<img src={pikachuHappyPng} alt="Pikachu" className="w-40 h-40 animate-pulse" />
 					</div>
-					<p className="text-lg mb-4">You have verified you are not a bot!</p>
+					<p className="text-lg mb-4">Thank you! You can now continue playing.</p>
+					<div className="flex justify-center gap-4 pb-6">
+						<InviteButton type="support-discord" className="text-sm py-2 px-4" />
+						<InviteButton type="support-telegram" className="text-sm py-2 px-4" />
+					</div>
 					<button
 						onClick={() => navigate('/dashboard')}
 						className="px-8 py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold rounded-lg transition-colors duration-200"
 					>
-						Go to Dashboard
+						Online Dashboard
 					</button>
 				</>
 			)}
@@ -92,7 +104,11 @@ export default function CaptchaPage({ config }: { config: Config }) {
 					<div className="flex justify-center mb-6">
 						<img src={pikachuSadPng} alt="Pikachu" className="w-40 h-40 animate-pulse" />
 					</div>
-					<p className="text-lg mb-4">Something went wrong, please try again or contact support</p>
+					<p className="text-lg mb-4">Something went wrong, please try again or contact support using the links below.</p>
+					<div className="flex justify-center gap-4">
+						<InviteButton type="support-discord" className="text-sm py-2 px-4" />
+						<InviteButton type="support-telegram" className="text-sm py-2 px-4" />
+					</div>
 					<button
 						onClick={() => navigate(0)}
 						className="px-8 py-3 bg-yellow-400 hover:bg-yellow-300 text-gray-900 font-bold rounded-lg transition-colors duration-200"
