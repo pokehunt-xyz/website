@@ -9,6 +9,8 @@ services:
       - VITE_CAPTCHA_SITE_KEY=${CAPTCHA_SITE_KEY} # Cloudflare turnstile site key
       - TRUSTED_CLOUDFLARE=false   # if behind Cloudflare
       - TRUSTED_IPS=${TRUSTED_IPS} # trusted IPs for real IP header, e.g. of Cloudflare or Traefik
+      - CROWDSEC_LAPI_URL=http://crowdsec:8080                # CrowdSec LAPI
+      - CROWDSEC_BOUNCER_API_KEY=${CROWDSEC_BOUNCER_API_KEY}  # empty = bouncer disabled
       - NGINX_ENVSUBST_FILTER=^(REAL_IP_CONFIG)$ # only substitute REAL_IP_CONFIG in nginx.conf.template
     volumes:
       - ./config.json:/app/public/config.json
