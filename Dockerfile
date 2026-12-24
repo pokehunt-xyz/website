@@ -35,6 +35,10 @@ COPY --from=compiler /app/dist /var/www/html/
 COPY docker-entrypoint-custom.sh /docker-entrypoint-custom.sh
 RUN chmod +x /docker-entrypoint-custom.sh
 
+# Remove Docker image default stdout/stderr log symlinks
+RUN rm -f /var/log/nginx/access.log /var/log/nginx/error.log \
+    && mkdir -p /var/log/nginx
+
 EXPOSE 3000
 
 ENTRYPOINT ["/docker-entrypoint-custom.sh"]
