@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Access blocked | PokéHunt</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #1B222B;
+  --card: #242B34;
+  --primary: #FE0000;
+  --text: #ffffff;
+  --muted: #9ca3af;
+  --border: rgba(255, 255, 255, 0.08);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: radial-gradient(circle at 50% 0%, rgba(254, 0, 0, 0.18), transparent 60%), var(--bg);
+  color: var(--text);
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+main {
+  position: relative;
+  width: 100%;
+  max-width: 30rem;
+  padding: 2.5rem 1.75rem 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--card);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  overflow: hidden;
+}
+main::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--primary);
+}
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(254, 0, 0, 0.15);
+  color: #ff6b6b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.sprite {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  margin: 1rem auto 0.5rem;
+}
+.sprite img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  animation: breathe 4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+.zzz {
+  position: absolute;
+  top: 0.5rem;
+  right: 0;
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 1.1rem;
+  animation: drift 4s ease-in-out infinite;
+}
+h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+h1 span { color: var(--primary); }
+p {
+  margin-top: 0.85rem;
+  color: var(--muted);
+}
+.button {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.65rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: filter 0.15s;
+}
+.button:hover, .button:focus-visible { filter: brightness(1.15); }
+.button:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+footer {
+  margin-top: 1.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+footer a { color: inherit; }
+@keyframes breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, 0.97); }
+}
+@keyframes drift {
+  0% { opacity: 0; transform: translate(0, 0.5rem); }
+  40% { opacity: 1; }
+  100% { opacity: 0; transform: translate(0.5rem, -1rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sprite img, .zzz { animation: none; }
+}
+</style>
+</head>
+<body>
+<main>
+  <span class="badge">Error 403 &middot; Access blocked</span>
+  <div class="sprite">
+    <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/143.png" alt="A sleeping Snorlax">
+    <span class="zzz" aria-hidden="true">Zzz</span>
+  </div>
+  <h1>A wild <span>Snorlax</span> is blocking the way!</h1>
+  <p>Our security system detected suspicious activity from your IP address and has temporarily blocked access to PokéHunt. This usually clears on its own after a while.</p>
+  <p>Think this is a mistake? Send us a message and we'll take a look.</p>
+  <a class="button" href="mailto:support@pokehunt.xyz?subject=Blocked%20from%20pokehunt.xyz">Contact support</a>
+</main>
+</body>
+</html>

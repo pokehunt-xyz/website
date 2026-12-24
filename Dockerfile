@@ -58,6 +58,15 @@ RUN wget -qO bouncer.tgz "https://github.com/crowdsecurity/cs-nginx-bouncer/rele
     && tar xzf bouncer.tgz --strip-components=1 \
     && rm bouncer.tgz
 
+# Custom ban page: allow its inline style block in the CSP (style-src) by its sha256 hash
+COPY ./nginx/crowdsec-ban.html ./nginx/security-headers.conf /csp/
+RUN apk add --no-cache openssl \
+    && hash=$(awk 'BEGIN{RS="\001"} {s=index($0,"<style>")+7; e=index($0,"</style>"); printf "%s", substr($0,s,e-s)}' /csp/crowdsec-ban.html | openssl dgst -sha256 -binary | base64) \
+    && echo "Ban page style hash: sha256-${hash}" \
+    && sed -i "s|__CROWDSEC_BAN_STYLE_HASH__|${hash}|" /csp/security-headers.conf \
+    && grep -qF "'sha256-${hash}'" /csp/security-headers.conf \
+    && cp /csp/crowdsec-ban.html lua-mod/templates/ban.html
+
 
 # Final image
 # Non-slim image ships the njs module (needed for the CSP nonce)
@@ -89,7 +98,7 @@ RUN sed -i "s|^lua_package_path .*|lua_package_path '/usr/local/lua/crowdsec/?.l
 
 COPY ./nginx/csp.js /etc/nginx/njs/csp.js
 COPY ./nginx/template.conf /etc/nginx/templates/default.conf.template
-COPY ./nginx/security-headers.conf /etc/nginx/snippets/security-headers.conf
+COPY --from=crowdsec-bouncer /csp/security-headers.conf /etc/nginx/snippets/security-headers.conf
 COPY --from=compiler /app/dist /var/www/html/
 
 COPY docker-entrypoint-custom.sh /docker-entrypoint-custom.sh
